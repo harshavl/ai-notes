@@ -21,6 +21,7 @@ Model Providers and Documentation
 OpenAI GPT Models
 API Documentation: https://platform.openai.com/docs(opens in a new tab)
 Model Comparison: https://platform.openai.com/docs/models(opens in a new tab)
+
 Anthropic Claude
 Documentation: https://docs.anthropic.com(opens in a new tab)
 Constitutional AI: https://www.anthropic.com/constitutional.pdf(opens in a new tab)
@@ -31,6 +32,7 @@ Industry Applications and Case Studies
 "The Economic Potential of Generative AI" - McKinsey Report (2023)
 "How Companies Are Using LLMs in Production" - a16z Analysis
 "Enterprise LLM Adoption Patterns" - Gartner Research
+
 Technical Deep Dives
 "Attention Is All You Need" (Vaswani et al., 2017) - The transformer architecture
 ArXiv: https://arxiv.org/abs/1706.03762(opens in a new tab)
@@ -73,3 +75,59 @@ https://www.pinecone.io/learn/series/langchain/langchain-prompt-templates/(opens
 
 https://docs.vellum.ai/product/prompts/prompt-engineering
 
+Foundational Papers
+"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models" (Wei et al., 2022) - The paper that introduced CoT prompting
+ArXiv: https://arxiv.org/abs/2201.11903(opens in a new tab)
+"Language Models are Few-Shot Learners" (Brown et al., 2020) - GPT-3 paper explaining few-shot prompting
+ArXiv: https://arxiv.org/abs/2005.14165(opens in a new tab)
+"Self-Consistency Improves Chain of Thought Reasoning in Language Models" (Wang et al., 2022)
+ArXiv: https://arxiv.org/abs/2203.11171
+
+Chain of thought is the model’s step-by-step reasoning process used to reach an answer.
+
+Instead of giving only the final answer, the model breaks the problem into intermediate steps.
+``` text
+Question: If a pen costs $2 and you buy 3 pens, how much do you pay?
+Chain of thought: 1 pen = $2, 3 pens = 3 × 2 = $6
+Answer: $6
+
+chain of thought = intermediate reasoning steps before the final answer
+```
+The same prompt can produce drastically different results depending on inference settings.
+
+LLM inference settings are the controls you set when the model is generating output.
+
+They affect things like:
+
+randomness
+creativity
+consistency
+output length
+token selection behavior
+Common inference settings:
+
+temperature → how random the output is
+top-k → choose from the top (k) likely tokens
+top-p → choose from a set of tokens whose total probability reaches (p)
+max tokens → maximum response length
+stop sequences → where generation should stop
+So:
+``` text
+training = how the model learns
+inference settings = how the trained model behaves while answering
+```
+A language model doesn't generate words directly. It generates probability distributions over possible next tokens.
+``` text
+P(token_i) = exp(z_i) / Σ_j exp(z_j)
+```
+This makes all probabilities:
+between 0 and 1
+add up to 1
+``` text
+Next-token candidates: {"cat", "dog", "car"}
+Probabilities: {0.6, 0.3, 0.1}
+```
+Then the model either:
+
+picks the highest-probability token, or
+samples based on the distribution, depending on inference settings like temperature.
