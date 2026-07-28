@@ -131,3 +131,64 @@ Then the model either:
 
 picks the highest-probability token, or
 samples based on the distribution, depending on inference settings like temperature.
+
+
+word embedding = a word converted into a vector of numbers
+document/query → embedding vector → compare vectors → find similar meaning
+vector = list of numbers used to represent information mathematically
+"apple" → [0.4, -0.2, 0.9]
+"orange" → [0.35, -0.1, 0.85]
+"car" → [-0.7, 0.6, 0.1]
+Here, "apple" and "orange" are closer to each other than to "car", so their meanings are more similar.
+similar meaning → similar vectors
+
+king - man + woman ≈ queen
+Why this works conceptually:
+
+"king" contains ideas like royal + male
+subtract "man" removes the male part
+add "woman" adds the female part
+result is close to "queen"
+
+king ≈ royal + man
+queen ≈ royal + woman
+So,
+`king - man + woman ≈ queen`
+
+Normalization cleans text for consistency by removing complexity.
+Pretokenization breaks the text into smaller "words" and will be the base of what tokens will be.
+
+Tokenization and Postprocessing
+Tokenization breaks text into smaller parts called "tokens" to create meaningful building blocks.
+Postprocessing applies additional transformations, such as adding tags at the beginning and end of sentences.
+
+Tokenization Methods:
+1. Character tokenization means that each character becomes a token.
+This results in a small vocabulary but can be harder for downstream tasks.
+2. Word tokenization means that each word becomes a token.
+This retains more context than character tokenization, which makes downstream tasks easier. But it also results in a much larger vocabulary, increasing the likelihood of encountering out-of-vocabulary tokens.
+3. Subword tokenization is a balance between small and large tokens where frequent words are not split and rare words are broken down.
+Subword tokenization is popular because it keeps vocabulary size manageable compared to word tokenization while retaining more context than character tokenization.
+
+Common Subword Tokenization Algorithms
+Byte-pair encoding (BPE)(opens in a new tab)
+WordPiece(opens in a new tab)
+SentencePiece
+
+Where Tokenization Matters:
+1.Cost Control: Every API call charges per token. Understanding tokenization helps you optimize costs:
+# Expensive prompt (verbose)
+prompt = """
+I would like to request that you please provide me with a comprehensive
+and detailed explanation of the fundamental concepts underlying machine
+learning algorithms, if you would be so kind.
+"""
+# Estimated: 35 tokens
+
+# Cheaper prompt (concise)
+prompt = "Explain machine learning algorithms."
+# Estimated: 5 tokens
+
+What Is an Embedding?
+An embedding transforms a token into a high-dimensional vector - a list of numbers that captures the token's meaning, relationships, and context.
+
